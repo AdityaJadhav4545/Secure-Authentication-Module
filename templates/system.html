@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OS Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #1e1e2f;
+            color: white;
+            margin: 0;
+        }
+
+        .header {
+            background: #667eea;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: #2c2c3e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 70%;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        pre {
+            background: black;
+            padding: 15px;
+            border-radius: 8px;
+            height: 200px;
+            overflow-y: scroll;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    💻 OS Simulation Dashboard
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h3>System Info</h3>
+        <p>OS: {{ info["OS"] }}</p>
+        <p>Directory: {{ info["Current Directory"] }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Command Terminal</h3>
+
+        <input type="text" id="cmd" placeholder="Enter command">
+        <button onclick="runCommand()">Run</button>
+
+        <pre id="output"></pre>
+    </div>
+
+</div>
+
+<script>
+function runCommand() {
+    let cmd = document.getElementById("cmd").value;
+
+    fetch("/run", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: "command=" + cmd
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("output").innerText =
+            data.output || data.error;
+    });
+}
+</script>
+
+</body>
+</html>

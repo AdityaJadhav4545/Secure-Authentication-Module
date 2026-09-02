@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .navbar {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .card {
+            margin: 50px auto;
+            width: 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .role {
+            color: gray;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #e53e3e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    🔐 Secure Authentication System
+</div>
+
+<div class="card">
+    <h2>Welcome, {{ user }}</h2>
+    <p class="role">Role: {{ role }}</p>
+
+    <a href="/logout">Logout</a>
+    <a href="/system">Open OS Dashboard</a>
+</div>
+
+</body>
+</html>
